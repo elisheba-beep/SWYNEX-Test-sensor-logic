@@ -1,0 +1,116 @@
+Simulator under test: baseline/simulator_task02.py
+
+===== inputs/practice-data.csv =====
+Simulating firmware on: inputs/practice-data.csv
+SAMPLE-0001  voltage          NORMAL  (csv status: open)  value 42 V vs threshold 60 V  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0002  current          NORMAL  (csv status: open)  value 14 mA vs threshold 57 mA  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0003  temperature      ALERT   (csv status: pending)  value 71 C vs threshold 56 C  <- CHANGED UNKNOWN -> ALERT
+SAMPLE-0004  voltage          ALERT   (csv status: pending)  value 87 V vs threshold 48 V  <- CHANGED NORMAL -> ALERT
+SAMPLE-0005  temperature      NORMAL  (csv status: closed)  value 17 C vs threshold 48 C  <- CHANGED ALERT -> NORMAL
+SAMPLE-0006  temperature      NORMAL  (csv status: closed)  value 25 C vs threshold 57 C
+SAMPLE-0007  temperature      ALERT   (csv status: pending)  value 82 C vs threshold 59 C  <- CHANGED NORMAL -> ALERT
+SAMPLE-0008  current          ALERT   (csv status: pending)  value 59 mA vs threshold 42 mA  <- CHANGED NORMAL -> ALERT
+SAMPLE-0009  voltage          ALERT   (csv status: closed)  value 73 V vs threshold 50 V
+SAMPLE-0010  current          NORMAL  (csv status: closed)  value 22 mA vs threshold 40 mA  <- CHANGED ALERT -> NORMAL
+SAMPLE-0011  voltage          NORMAL  (csv status: open)  value 36 V vs threshold 51 V  <- CHANGED ALERT -> NORMAL
+SAMPLE-0012  voltage          ALERT   (csv status: open)  value 74 V vs threshold 57 V  <- CHANGED NORMAL -> ALERT
+SAMPLE-0013  current          NORMAL  (csv status: open)  value 9 mA vs threshold 57 mA
+SAMPLE-0014  voltage          ALERT   (csv status: pending)  value 56 V vs threshold 51 V
+SAMPLE-0015  temperature      ALERT   (csv status: pending)  value 73 C vs threshold 40 C
+SAMPLE-0016  voltage          NORMAL  (csv status: pending)  value 19 V vs threshold 54 V  <- CHANGED ALERT -> NORMAL
+SAMPLE-0017  temperature      NORMAL  (csv status: closed)  value 6 C vs threshold 41 C  <- CHANGED ALERT -> NORMAL
+SAMPLE-0018  current          ALERT   (csv status: pending)  value 72 mA vs threshold 51 mA  <- CHANGED NORMAL -> ALERT
+SAMPLE-0019  temperature      ALERT   (csv status: closed)  value 54 C vs threshold 53 C  <- CHANGED NORMAL -> ALERT
+SAMPLE-0020  voltage          NORMAL  (csv status: closed)  value 26 V vs threshold 52 V
+SAMPLE-0021  temperature      ALERT   (csv status: open)  value 92 C vs threshold 52 C
+SAMPLE-0022  current          NORMAL  (csv status: pending)  value 35 mA vs threshold 50 mA  <- CHANGED ALERT -> NORMAL
+SAMPLE-0023  current          ALERT   (csv status: pending)  value 52 mA vs threshold 41 mA  <- CHANGED NORMAL -> ALERT
+SAMPLE-0024  temperature      ALERT   (csv status: pending)  value 85 C vs threshold 52 C
+Summary: 24 readings | NORMAL 11, ALERT 13, FAULT 0 | 16 state changes
+Final states: {'voltage': 'NORMAL', 'current': 'ALERT', 'temperature': 'ALERT'}
+
+===== inputs/synthetic/missing-value.csv =====
+Simulating firmware on: inputs/synthetic/missing-value.csv
+SAMPLE-0101  voltage          FAULT   (csv status: open)  missing value  <- CHANGED UNKNOWN -> FAULT
+Summary: 1 readings | NORMAL 0, ALERT 0, FAULT 1 | 1 state changes
+Final states: {'voltage': 'FAULT', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/missing-sensor.csv =====
+Simulating firmware on: inputs/synthetic/missing-sensor.csv
+SAMPLE-0102  (unknown sensor) FAULT   (csv status: open)  missing sensor
+Summary: 1 readings | NORMAL 0, ALERT 0, FAULT 1 | 0 state changes
+Final states: {'voltage': 'UNKNOWN', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/empty-file.csv =====
+Simulating firmware on: inputs/synthetic/empty-file.csv
+NO READINGS: input is empty (no header, no readings)
+Final states: {'voltage': 'UNKNOWN', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/header-only.csv =====
+Simulating firmware on: inputs/synthetic/header-only.csv
+NO READINGS: header found but no readings
+Final states: {'voltage': 'UNKNOWN', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/gap-1-missing.csv =====
+Simulating firmware on: inputs/synthetic/gap-1-missing.csv
+SAMPLE-0103  voltage          NORMAL  (csv status: open)  value 42 V vs threshold 50 V  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0104  current          NORMAL  (csv status: open)  value 30 mA vs threshold 50 mA  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0105  temperature      NORMAL  (csv status: open)  value 40 C vs threshold 50 C  <- CHANGED UNKNOWN -> NORMAL
+Summary: 3 readings | NORMAL 3, ALERT 0, FAULT 0 | 3 state changes
+Final states: {'voltage': 'NORMAL', 'current': 'NORMAL', 'temperature': 'NORMAL'}
+
+===== inputs/synthetic/gap-3-missing.csv =====
+Simulating firmware on: inputs/synthetic/gap-3-missing.csv
+SAMPLE-0106  voltage          NORMAL  (csv status: open)  value 42 V vs threshold 50 V  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0107  current          NORMAL  (csv status: open)  value 30 mA vs threshold 50 mA  <- CHANGED UNKNOWN -> NORMAL
+Summary: 2 readings | NORMAL 2, ALERT 0, FAULT 0 | 2 state changes
+Final states: {'voltage': 'NORMAL', 'current': 'NORMAL', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/timeline-broken.csv =====
+Simulating firmware on: inputs/synthetic/timeline-broken.csv
+SAMPLE-0108  voltage          NORMAL  (csv status: open)  value 42 V vs threshold 50 V  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0109  current          NORMAL  (csv status: open)  value 30 mA vs threshold 50 mA  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0110  temperature      NORMAL  (csv status: open)  value 40 C vs threshold 50 C  <- CHANGED UNKNOWN -> NORMAL
+SAMPLE-0111  voltage          NORMAL  (csv status: open)  value 45 V vs threshold 50 V
+SAMPLE-0112  current          NORMAL  (csv status: open)  value 35 mA vs threshold 50 mA
+Summary: 5 readings | NORMAL 5, ALERT 0, FAULT 0 | 3 state changes
+Final states: {'voltage': 'NORMAL', 'current': 'NORMAL', 'temperature': 'NORMAL'}
+
+===== inputs/synthetic/boundary-temperature.csv =====
+Simulating firmware on: inputs/synthetic/boundary-temperature.csv
+SAMPLE-0201  temperature      FAULT   (csv status: open)  value -41 C is outside temperature range -40 to 125 C  <- CHANGED UNKNOWN -> FAULT
+SAMPLE-0202  temperature      NORMAL  (csv status: open)  value -40 C vs threshold 50 C  <- CHANGED FAULT -> NORMAL
+SAMPLE-0203  temperature      ALERT   (csv status: open)  value 125 C vs threshold 50 C  <- CHANGED NORMAL -> ALERT
+SAMPLE-0204  temperature      FAULT   (csv status: open)  value 126 C is outside temperature range -40 to 125 C  <- CHANGED ALERT -> FAULT
+Summary: 4 readings | NORMAL 1, ALERT 1, FAULT 2 | 4 state changes
+Final states: {'voltage': 'UNKNOWN', 'current': 'UNKNOWN', 'temperature': 'FAULT'}
+
+===== inputs/synthetic/boundary-voltage.csv =====
+Simulating firmware on: inputs/synthetic/boundary-voltage.csv
+SAMPLE-0205  voltage          FAULT   (csv status: open)  value -1 V is outside voltage range 0 to 100 V  <- CHANGED UNKNOWN -> FAULT
+SAMPLE-0206  voltage          NORMAL  (csv status: open)  value 0 V vs threshold 50 V  <- CHANGED FAULT -> NORMAL
+SAMPLE-0207  voltage          ALERT   (csv status: open)  value 100 V vs threshold 50 V  <- CHANGED NORMAL -> ALERT
+SAMPLE-0208  voltage          FAULT   (csv status: open)  value 101 V is outside voltage range 0 to 100 V  <- CHANGED ALERT -> FAULT
+Summary: 4 readings | NORMAL 1, ALERT 1, FAULT 2 | 4 state changes
+Final states: {'voltage': 'FAULT', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/boundary-current.csv =====
+Simulating firmware on: inputs/synthetic/boundary-current.csv
+SAMPLE-0209  current          FAULT   (csv status: open)  value -1 mA is outside current range 0 to 100 mA  <- CHANGED UNKNOWN -> FAULT
+SAMPLE-0210  current          NORMAL  (csv status: open)  value 0 mA vs threshold 50 mA  <- CHANGED FAULT -> NORMAL
+SAMPLE-0211  current          ALERT   (csv status: open)  value 100 mA vs threshold 50 mA  <- CHANGED NORMAL -> ALERT
+SAMPLE-0212  current          FAULT   (csv status: open)  value 101 mA is outside current range 0 to 100 mA  <- CHANGED ALERT -> FAULT
+Summary: 4 readings | NORMAL 1, ALERT 1, FAULT 2 | 4 state changes
+Final states: {'voltage': 'UNKNOWN', 'current': 'FAULT', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/threshold-out-of-range.csv =====
+Simulating firmware on: inputs/synthetic/threshold-out-of-range.csv
+SAMPLE-0213  voltage          FAULT   (csv status: open)  threshold 200 V is outside voltage range 0 to 100 V  <- CHANGED UNKNOWN -> FAULT
+Summary: 1 readings | NORMAL 0, ALERT 0, FAULT 1 | 1 state changes
+Final states: {'voltage': 'FAULT', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}
+
+===== inputs/synthetic/decimal-value.csv =====
+Simulating firmware on: inputs/synthetic/decimal-value.csv
+SAMPLE-0214  voltage          FAULT   (csv status: open)  value '42.5' is not a whole number  <- CHANGED UNKNOWN -> FAULT
+Summary: 1 readings | NORMAL 0, ALERT 0, FAULT 1 | 1 state changes
+Final states: {'voltage': 'FAULT', 'current': 'UNKNOWN', 'temperature': 'UNKNOWN'}

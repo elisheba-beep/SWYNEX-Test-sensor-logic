@@ -1,0 +1,5 @@
+sample_id,timestamp,sensor,value,threshold,status
+SAMPLE-0209,2026-01-03T08:00:00Z,current,-1,50,open
+SAMPLE-0210,2026-01-03T09:00:00Z,current,0,50,open
+SAMPLE-0211,2026-01-03T10:00:00Z,current,100,50,open
+SAMPLE-0212,2026-01-03T11:00:00Z,current,101,50,open
